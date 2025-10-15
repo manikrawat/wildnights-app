@@ -1,0 +1,433 @@
+/* Game Enhancements - Instruction Cards, Timer, Shot Penalties */
+
+/* Blur Overlay */
+.blur-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 9998;
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.blur-overlay.active {
+    display: block;
+}
+
+/* Instruction Card */
+.instruction-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    width: 90%;
+    max-width: 600px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.95), rgba(236, 72, 153, 0.95));
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    padding: 40px;
+    z-index: 9999;
+    display: none;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: genieAppear 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    transform-origin: center bottom;
+}
+
+.instruction-card.active {
+    display: block;
+}
+
+/* Apple Genie-Style Animation */
+@keyframes genieAppear {
+    0% {
+        transform: translate(-50%, 100%) scale(0.1, 0.1) perspective(1000px) rotateX(90deg);
+        opacity: 0;
+        filter: blur(10px);
+    }
+    20% {
+        transform: translate(-50%, 50%) scale(0.3, 0.8) perspective(1000px) rotateX(45deg);
+        opacity: 0.5;
+        filter: blur(5px);
+    }
+    40% {
+        transform: translate(-50%, 10%) scale(0.6, 1.1) perspective(1000px) rotateX(20deg);
+        opacity: 0.8;
+        filter: blur(2px);
+    }
+    60% {
+        transform: translate(-50%, -40%) scale(0.9, 1.05) perspective(1000px) rotateX(5deg);
+        opacity: 0.95;
+        filter: blur(1px);
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(1.02, 1.02) perspective(1000px) rotateX(-2deg);
+        opacity: 1;
+        filter: blur(0);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1, 1) perspective(1000px) rotateX(0deg);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* Reverse Genie Animation for closing */
+@keyframes genieDisappear {
+    0% {
+        transform: translate(-50%, -50%) scale(1, 1) perspective(1000px) rotateX(0deg);
+        opacity: 1;
+        filter: blur(0);
+    }
+    20% {
+        transform: translate(-50%, -50%) scale(1.02, 1.02) perspective(1000px) rotateX(2deg);
+        opacity: 1;
+        filter: blur(0);
+    }
+    40% {
+        transform: translate(-50%, -40%) scale(0.9, 1.05) perspective(1000px) rotateX(-5deg);
+        opacity: 0.95;
+        filter: blur(1px);
+    }
+    60% {
+        transform: translate(-50%, 10%) scale(0.6, 1.1) perspective(1000px) rotateX(-20deg);
+        opacity: 0.8;
+        filter: blur(2px);
+    }
+    80% {
+        transform: translate(-50%, 50%) scale(0.3, 0.8) perspective(1000px) rotateX(-45deg);
+        opacity: 0.5;
+        filter: blur(5px);
+    }
+    100% {
+        transform: translate(-50%, 100%) scale(0.1, 0.1) perspective(1000px) rotateX(-90deg);
+        opacity: 0;
+        filter: blur(10px);
+    }
+}
+
+.instruction-card.closing {
+    animation: genieDisappear 0.6s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+
+.instruction-card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.instruction-card-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.instruction-card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.instruction-card-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.instruction-card-body {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.instruction-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.instruction-list li {
+    padding: 12px 0;
+    color: white;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    animation: slideIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+.instruction-list li:nth-child(1) { animation-delay: 0.1s; }
+.instruction-list li:nth-child(2) { animation-delay: 0.2s; }
+.instruction-list li:nth-child(3) { animation-delay: 0.3s; }
+.instruction-list li:nth-child(4) { animation-delay: 0.4s; }
+.instruction-list li:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.instruction-list li::before {
+    content: '✓';
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    margin-right: 12px;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.shot-warning {
+    background: rgba(239, 68, 68, 0.2);
+    border: 2px solid rgba(239, 68, 68, 0.5);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+    animation: pulse 2s ease infinite;
+}
+
+.shot-warning-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.shot-warning-text {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.instruction-card-footer {
+    text-align: center;
+}
+
+.start-game-btn {
+    padding: 16px 48px;
+    background: white;
+    color: var(--accent-purple);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.start-game-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Timer */
+.game-timer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 1000;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.timer-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-circle circle {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.timer-circle .timer-bg {
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.timer-circle .timer-progress {
+    stroke: var(--accent-green);
+    stroke-dasharray: 220;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+.timer-circle.warning .timer-progress {
+    stroke: var(--accent-orange);
+}
+
+.timer-circle.danger .timer-progress {
+    stroke: var(--accent-red);
+    animation: timerPulse 0.5s ease infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { stroke-width: 4; }
+    50% { stroke-width: 6; }
+}
+
+.timer-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.timer-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    z-index: 1;
+    margin-top: -4px;
+}
+
+/* Shot Penalty Notification */
+.shot-penalty {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.95), rgba(220, 38, 38, 0.95));
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    z-index: 10000;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: none;
+}
+
+.shot-penalty.active {
+    display: block;
+    animation: shotAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes shotAppear {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.shot-penalty-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: shake 0.5s ease infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+}
+
+.shot-penalty-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.shot-penalty-text {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 24px;
+}
+
+.shot-penalty-btn {
+    padding: 16px 48px;
+    background: white;
+    color: var(--accent-red);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.shot-penalty-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .instruction-card {
+        width: 95%;
+        padding: 24px;
+    }
+
+    .instruction-card-title {
+        font-size: 1.5rem;
+    }
+
+    .instruction-list li {
+        font-size: 1rem;
+    }
+
+    .game-timer {
+        width: 60px;
+        height: 60px;
+        top: 10px;
+        right: 10px;
+    }
+
+    .timer-text {
+        font-size: 1.2rem;
+    }
+
+    .timer-label {
+        font-size: 0.6rem;
+    }
+
+    .shot-penalty {
+        width: 90%;
+        padding: 24px;
+    }
+
+    .shot-penalty-icon {
+        font-size: 3rem;
+    }
+
+    .shot-penalty-title {
+        font-size: 1.8rem;
+    }
+}

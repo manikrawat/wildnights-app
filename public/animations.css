@@ -1,0 +1,329 @@
+/* ========================================
+   ADVANCED ANIMATIONS & EFFECTS
+   ======================================== */
+
+/* 3D Card Flip Animation */
+.card-flip-container {
+    perspective: 1000px;
+}
+
+.card-flip {
+    animation: flip3d 0.6s ease-in-out;
+    transform-style: preserve-3d;
+}
+
+@keyframes flip3d {
+    0% {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: rotateY(90deg) scale(0.95);
+        opacity: 0.8;
+    }
+    100% {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Confetti Animation */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0;
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        transform: translateY(-100px) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+.confetti-1 { background: #FF6B6B; animation-delay: 0s; }
+.confetti-2 { background: #4ECDC4; animation-delay: 0.1s; }
+.confetti-3 { background: #45B7D1; animation-delay: 0.2s; }
+.confetti-4 { background: #FFA07A; animation-delay: 0.3s; }
+.confetti-5 { background: #98D8C8; animation-delay: 0.4s; }
+.confetti-6 { background: #FFD93D; animation-delay: 0.5s; }
+
+/* Screen Shake */
+@keyframes shake-screen {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10%, 30%, 50%, 70%, 90% { transform: translate(-5px, 5px) rotate(-1deg); }
+    20%, 40%, 60%, 80% { transform: translate(5px, -5px) rotate(1deg); }
+}
+
+.shake {
+    animation: shake-screen 0.5s ease-in-out infinite;
+}
+
+/* Pulse Animation for Critical Timer */
+@keyframes pulse-urgent {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 20px rgba(255, 0, 0, 0);
+    }
+}
+
+.urgent-pulse {
+    animation: pulse-urgent 1s infinite;
+}
+
+/* Pop-in Animation */
+@keyframes pop-in {
+    0% {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.pop-in {
+    animation: pop-in 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Slide in from sides */
+@keyframes slide-in-left {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.slide-in-left {
+    animation: slide-in-left 0.5s ease-out;
+}
+
+.slide-in-right {
+    animation: slide-in-right 0.5s ease-out;
+}
+
+/* Glow Effect */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    }
+}
+
+.glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* Power-up Sparkle */
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.2) rotate(180deg);
+    }
+}
+
+.sparkle {
+    animation: sparkle 1s ease-in-out infinite;
+}
+
+/* Bounce Effect */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+}
+
+.bounce {
+    animation: bounce 1s ease-in-out;
+}
+
+/* Fade Effects */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.fade-out {
+    animation: fadeOut 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Power-up Badge */
+.power-up-badge {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: white;
+    padding: 30px 50px;
+    border-radius: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+    z-index: 9999;
+    box-shadow: 0 20px 60px rgba(255, 215, 0, 0.6);
+    animation: power-up-appear 1s ease-out forwards;
+}
+
+@keyframes power-up-appear {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2) rotate(10deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Countdown Number Animation */
+@keyframes countdown-number {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.5) rotate(0deg);
+    }
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+.countdown-number {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10rem;
+    font-weight: bold;
+    color: rgba(255, 0, 0, 0.8);
+    z-index: 9998;
+    animation: countdown-number 1s ease-out;
+    text-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+}
+
+/* Winner Crown */
+@keyframes float-crown {
+    0%, 100% {
+        transform: translateY(0px) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.winner-crown {
+    display: inline-block;
+    animation: float-crown 2s ease-in-out infinite;
+}
+
+/* Team Badge */
+.team-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.team-badge.boys {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.team-badge.girls {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    color: white;
+}
+
+.team-badge.couples {
+    background: linear-gradient(135deg, #fa709a, #fee140);
+    color: white;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .confetti {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .countdown-number {
+        font-size: 6rem;
+    }
+    
+    .power-up-badge {
+        padding: 20px 30px;
+        font-size: 1.5rem;
+    }
+}

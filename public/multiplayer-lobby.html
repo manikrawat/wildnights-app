@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Multiplayer Lobby - Wild Nights</title>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="config.js"></script>
+    <link rel="stylesheet" href="multiplayer-lobby-styles.css">
+</head>
+<body>
+    <!-- Main Lobby Screen -->
+    <div id="lobbyScreen" class="screen active">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="title">🌙 Multiplayer Lobby</h1>
+                <div class="user-info" id="userInfo">
+                    <span class="avatar" id="userAvatar">😎</span>
+                    <span class="username" id="username"></span>
+                </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="lobby-actions">
+                <button class="action-card create-room" onclick="showCreateRoom()">
+                    <div class="icon">🎮</div>
+                    <h3>Create Room</h3>
+                    <p>Start a new game room</p>
+                </button>
+                
+                <button class="action-card join-room" onclick="showJoinRoom()">
+                    <div class="icon">🚪</div>
+                    <h3>Join Room</h3>
+                    <p>Enter with a code</p>
+                </button>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="btn-secondary" onclick="goToSolo()">
+                    🎯 Play Solo
+                </button>
+                <button class="btn-secondary" onclick="showProfile()">
+                    👤 Profile
+                </button>
+                <button class="btn-secondary" onclick="logout()">
+                    🚪 Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create Room Modal -->
+    <div id="createRoomModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeCreateRoom()">×</button>
+            <h2>Create Game Room</h2>
+            
+            <div class="form-group">
+                <label>Game Type</label>
+                <select id="gameType">
+                    <option value="truth-or-dare">Truth or Dare</option>
+                    <option value="never-have-i-ever">Never Have I Ever</option>
+                    <option value="most-likely-to">Most Likely To</option>
+                    <option value="finish-sentence">Finish the Sentence</option>
+                    <option value="would-you-rather">Would You Rather</option>
+                    <option value="are-you-smarter">Are You Smarter?</option>
+                    <option value="joker">JOKER Rapid-Fire</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category">
+                    <option value="normal">Normal</option>
+                    <option value="couple">Couple</option>
+                    <option value="party">Party</option>
+                    <option value="spicy">Spicy 🌶️</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Max Players</label>
+                <select id="maxPlayers">
+                    <option value="2">2 Players</option>
+                    <option value="4">4 Players</option>
+                    <option value="6">6 Players</option>
+                    <option value="8">8 Players</option>
+                    <option value="10">10 Players</option>
+                </select>
+            </div>
+            
+            <button class="btn-primary" onclick="createRoom()">
+                Create Room
+            </button>
+        </div>
+    </div>
+    
+    <!-- Join Room Modal -->
+    <div id="joinRoomModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeJoinRoom()">×</button>
+            <h2>Join Room</h2>
+            
+            <div class="form-group">
+                <label>Enter 6-Digit Room Code</label>
+                <input type="text" id="roomCode" placeholder="123456" maxlength="6" pattern="[0-9]{6}">
+            </div>
+            
+            <button class="btn-primary" onclick="joinRoom()">
+                Join Room
+            </button>
+        </div>
+    </div>
+    
+    <!-- Waiting Room Screen -->
+    <div id="waitingRoomScreen" class="screen">
+        <div class="container">
+            <button class="back-btn" onclick="leaveRoom()">← Leave Room</button>
+            
+            <div class="room-header">
+                <h2>Room Code</h2>
+                <div class="room-code" id="displayRoomCode">------</div>
+                <p class="room-info">Share this code with your friends!</p>
+            </div>
+            
+            <div class="room-settings">
+                <div class="setting-item">
+                    <span>Game:</span>
+                    <strong id="displayGameType">-</strong>
+                </div>
+                <div class="setting-item">
+                    <span>Category:</span>
+                    <strong id="displayCategory">-</strong>
+                </div>
+                <div class="setting-item">
+                    <span>Players:</span>
+                    <strong><span id="playerCount">0</span> / <span id="maxPlayerCount">10</span></strong>
+                </div>
+            </div>
+            
+            <div class="players-grid" id="playersGrid">
+                <!-- Players will be added here dynamically -->
+            </div>
+            
+            <div class="waiting-actions">
+                <button class="btn-ready" id="readyBtn" onclick="toggleReady()">
+                    Ready
+                </button>
+                
+                <button class="btn-start" id="startBtn" onclick="startGame()" style="display: none;">
+                    Start Game
+                </button>
+            </div>
+            
+            <div class="chat-box">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Type a message..." maxlength="100">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="multiplayer-lobby.js"></script>
+</body>
+</html>

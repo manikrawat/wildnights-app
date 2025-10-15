@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobby - Truth or Dare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lobby-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <div class="lobby-container">
+        <!-- User Profile Header -->
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="avatar">
+                    <img id="userAvatar" src="" alt="Avatar">
+                </div>
+                <div>
+                    <h3 id="userDisplayName">Player</h3>
+                    <p id="userUsername">@username</p>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+
+        <!-- Main Lobby -->
+        <div class="lobby-main">
+            <h1 class="lobby-title">Game Lobby</h1>
+            <p class="lobby-subtitle">Create a room or join your friends</p>
+
+            <!-- Create Room Section -->
+            <div class="lobby-section">
+                <h2>Create a Room</h2>
+                <div class="create-room-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Room Name</label>
+                            <input type="text" id="roomName" placeholder="My Awesome Party" value="Party Room">
+                        </div>
+                        <div class="form-group">
+                            <label>Max Players</label>
+                            <select id="maxPlayers">
+                                <option value="4">4 Players</option>
+                                <option value="6" selected>6 Players</option>
+                                <option value="8">8 Players</option>
+                                <option value="10">10 Players</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="createRoomBtn" class="primary-btn">
+                        <span>🎮</span>
+                        <span>Create Room</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Join Room Section -->
+            <div class="lobby-section">
+                <h2>Join a Room</h2>
+                <div class="join-room-form">
+                    <div class="form-group">
+                        <label>Room Code</label>
+                        <input type="text" id="roomCode" placeholder="Enter 6-digit code" maxlength="6">
+                    </div>
+                    <button id="joinRoomBtn" class="secondary-btn">
+                        <span>🚪</span>
+                        <span>Join Room</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Rooms -->
+            <div class="lobby-section">
+                <h2>Active Rooms</h2>
+                <div id="activeRooms" class="active-rooms">
+                    <p class="no-rooms">No active rooms. Create one to get started!</p>
+                </div>
+            </div>
+
+            <!-- Quick Play -->
+            <div class="lobby-section">
+                <button id="quickPlayBtn" class="quick-play-btn">
+                    <span>⚡</span>
+                    <span>Quick Play (Solo Mode)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="lobby.js"></script>
+</body>
+</html>

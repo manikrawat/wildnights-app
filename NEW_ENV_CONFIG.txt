@@ -1,0 +1,9 @@
+# UPDATED .env FILE WITH NEW PASSWORD
+# Copy line 4 below and replace line 1 in your .env file
+# ============================================================
+
+MONGODB_URI=mongodb+srv://manikpsr_db_user:DiZqsUVSM1SnaGpp@cluster0.6oiqk71.mongodb.net/wildnights?retryWrites=true&w=majority&appName=Cluster0
+
+# ============================================================
+# Just replace the MONGODB_URI line in your .env file with the line above!
+# Keep all other lines the same (PORT, NODE_ENV, etc.)

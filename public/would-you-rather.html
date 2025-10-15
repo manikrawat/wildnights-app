@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Would You Rather - Wild Nights</title>
+    <link rel="stylesheet" href="would-you-rather-styles.css">
+    <link rel="stylesheet" href="game-enhancements.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <button id="backToGames" class="back-btn">← Back to Games</button>
+            <div class="home-content">
+                <h1 class="title">🤔 Would You Rather</h1>
+                <p class="subtitle">Make your choice!</p>
+                
+                <div class="categories-grid">
+                    <div class="category-card" data-category="normal">
+                        <div class="category-icon">😊</div>
+                        <h3>Normal</h3>
+                    </div>
+                    
+                    <div class="category-card" data-category="couple">
+                        <div class="category-icon">💕</div>
+                        <h3>Couple</h3>
+                    </div>
+                    
+                    <div class="category-card" data-category="party">
+                        <div class="category-icon">🎉</div>
+                        <h3>Party</h3>
+                    </div>
+                    
+                    <div class="category-card" data-category="spicy">
+                        <div class="category-icon">🔥</div>
+                        <h3>Spicy</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <button id="backBtn" class="back-btn">← Back</button>
+                <h2 id="categoryTitle" class="category-title">Normal</h2>
+                <button id="settingsBtn" class="settings-btn">⚙️</button>
+            </div>
+
+            <div class="game-content">
+                <!-- Card Deck (Hidden after draw) -->
+                <div id="cardDeckContainer" class="card-deck-container">
+                    <div class="card-deck" id="cardDeck">
+                        <div class="deck-icon">🤔</div>
+                        <p class="deck-text">Would You Rather</p>
+                        <p class="deck-subtext">Tap to draw</p>
+                    </div>
+                </div>
+
+                <!-- Drawn Card (Hidden initially) -->
+                <div id="drawnCard" class="drawn-card hidden">
+                    <div class="card-content">
+                        <div class="card-header">
+                            <span class="card-type">Would You Rather</span>
+                            <span id="timerDisplay" class="timer-display">30s</span>
+                        </div>
+                        <div class="card-question" id="questionText">
+                            Click the deck to draw a question!
+                        </div>
+                        <div class="card-footer">
+                            <span class="card-category" id="cardCategory">Normal</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="card-actions">
+                        <button id="resetCardBtn" class="action-btn reset-btn">
+                            <span>🔄</span>
+                            <span>Reset</span>
+                        </button>
+                        <button id="nextCardBtn" class="action-btn next-btn">
+                            <span>➡️</span>
+                            <span>Next</span>
+                        </button>
+                    </div>
+
+                    <!-- Question Rating -->
+                    <div class="question-rating">
+                        <p class="rating-text">Rate this question:</p>
+                        <div class="rating-buttons">
+                            <button id="upvoteBtn" class="rating-btn upvote-btn">
+                                <span>👍</span>
+                                <span>Good</span>
+                            </button>
+                            <button id="downvoteBtn" class="rating-btn downvote-btn">
+                                <span>👎</span>
+                                <span>Skip</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Modal -->
+            <div id="settingsModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>⚙️ Game Settings</h3>
+                        <button class="close-modal" id="closeSettings">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="setting-item">
+                            <label for="timerToggle">
+                                <span class="setting-icon">⏱️</span>
+                                <span>Timer (30 seconds)</span>
+                            </label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="timerToggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <button id="submitQuestionBtn" class="submit-question-btn">
+                                ➕ Submit Your Question
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Question Modal -->
+            <div id="submitModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>➕ Submit Question</h3>
+                        <button class="close-modal" id="closeSubmit">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <textarea 
+                            id="customQuestion" 
+                            placeholder="Would you rather... (write both options)"
+                            maxlength="500"
+                        ></textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span>/500
+                        </div>
+                        <button id="submitBtn" class="submit-btn">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sounds.js"></script>
+    <script src="game-enhancements.js"></script>
+    <script src="would-you-rather.js"></script>
+</body>
+</html>

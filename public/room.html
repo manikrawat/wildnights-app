@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Room - Truth or Dare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="room-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <div class="room-container">
+        <!-- Room Header -->
+        <div class="room-header">
+            <div class="room-info">
+                <h1 id="roomName">Party Room</h1>
+                <div class="room-code-display">
+                    <span>Room Code:</span>
+                    <span id="roomCodeDisplay" class="code">ABC123</span>
+                    <button id="copyCodeBtn" class="copy-btn">📋 Copy</button>
+                </div>
+            </div>
+            <button id="leaveRoomBtn" class="leave-btn">← Leave Room</button>
+        </div>
+
+        <!-- Waiting Screen -->
+        <div id="waitingScreen" class="waiting-screen active">
+            <div class="waiting-content">
+                <div class="players-section">
+                    <h2>Players in Room</h2>
+                    <div id="playersList" class="players-list">
+                        <!-- Players will be added dynamically -->
+                    </div>
+                    <div class="player-count">
+                        <span id="playerCount">1</span> / <span id="maxPlayers">6</span> Players
+                    </div>
+                </div>
+
+                <div class="game-setup">
+                    <h2>Game Settings</h2>
+                    <div class="settings-grid">
+                        <div class="setting-card" data-category="normal">
+                            <div class="setting-icon">💭</div>
+                            <h3>Normal</h3>
+                            <p>Classic questions</p>
+                        </div>
+                        <div class="setting-card" data-category="couple">
+                            <div class="setting-icon">💑</div>
+                            <h3>Couple</h3>
+                            <p>Romantic moments</p>
+                        </div>
+                        <div class="setting-card" data-category="party">
+                            <div class="setting-icon">🎉</div>
+                            <h3>Party</h3>
+                            <p>Wild group fun</p>
+                        </div>
+                        <div class="setting-card" data-category="spicy">
+                            <div class="setting-icon">🔥</div>
+                            <h3>Spicy</h3>
+                            <p>Hot & daring (18+)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ready-section">
+                    <button id="readyBtn" class="ready-btn">I'm Ready!</button>
+                    <button id="startGameBtn" class="start-btn hidden">Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-screen">
+            <div class="game-header-bar">
+                <div class="current-player">
+                    <span>Current Turn:</span>
+                    <span id="currentPlayerName" class="player-name">Player 1</span>
+                </div>
+                <div class="category-display">
+                    <span id="currentCategory">Normal</span>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <!-- Card Deck -->
+                <div class="card-deck-container">
+                    <!-- Card Deck Stack -->
+                    <div class="card-deck">
+                        <div class="deck-card deck-card-3"></div>
+                        <div class="deck-card deck-card-2"></div>
+                        <div class="deck-card deck-card-1">
+                            <div class="card-back">
+                                <div class="card-back-pattern">
+                                    <div class="pattern-circle"></div>
+                                    <div class="pattern-circle"></div>
+                                    <div class="pattern-circle"></div>
+                                    <div class="pattern-circle"></div>
+                                </div>
+                                <div class="card-back-text">?</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-buttons">
+                        <button id="drawTruthBtn" class="draw-card-btn truth-btn">
+                            <span class="draw-icon">💭</span>
+                            <span>Draw Truth</span>
+                        </button>
+                        <button id="drawDareBtn" class="draw-card-btn dare-btn">
+                            <span class="draw-icon">⚡</span>
+                            <span>Draw Dare</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drawn Card -->
+                <div id="drawnCard" class="drawn-card hidden">
+                    <div class="card-flip-container">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <div class="card-header">
+                                    <div class="card-type-badge" id="cardTypeBadge"></div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-question-text" id="cardQuestionText"></div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="card-icon" id="cardIcon"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Rating -->
+                    <div class="question-rating">
+                        <p class="rating-text">Rate this question:</p>
+                        <div class="rating-buttons">
+                            <button id="upvoteBtn" class="rating-btn upvote-btn">
+                                <span>👍</span>
+                                <span>Good</span>
+                            </button>
+                            <button id="downvoteBtn" class="rating-btn downvote-btn">
+                                <span>👎</span>
+                                <span>Skip</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button id="nextTurnBtn" class="next-card-btn">Next Turn</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="sounds.js"></script>
+    <script src="room.js"></script>
+</body>
+</html>

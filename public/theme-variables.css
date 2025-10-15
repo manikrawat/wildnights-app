@@ -1,0 +1,203 @@
+/* Theme Variables - CSS Custom Properties for Theme System */
+
+:root {
+    /* Default Theme - Neon Purple */
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: rgba(139, 92, 246, 0.1);
+    --bg-hover: rgba(139, 92, 246, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0ff;
+    --accent-primary: #8b5cf6;
+    --accent-secondary: #ec4899;
+    --accent-tertiary: #06b6d4;
+    --border-color: rgba(139, 92, 246, 0.3);
+    --shadow-color: rgba(139, 92, 246, 0.5);
+    --gradient-primary: linear-gradient(135deg, #8b5cf6, #ec4899);
+    --gradient-secondary: linear-gradient(135deg, #1a1a2e, #0a0a1a);
+
+    /* Animation Variables */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s ease;
+
+    /* Layout Variables */
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --border-radius-xl: 24px;
+
+    /* Shadow Variables */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+    /* Typography Variables */
+    --font-primary: 'Inter', -apple-system, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 4rem;
+
+    /* Spacing Variables */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-20: 80px;
+    --space-24: 96px;
+
+    /* Z-index Variables */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+}
+
+/* Theme-specific color overrides will be applied by theme-manager.js */
+
+/* Base theme styles that work across all themes */
+.theme-applied {
+    transition: background-color var(--transition-medium),
+                color var(--transition-medium),
+                border-color var(--transition-medium);
+}
+
+/* Animation keyframes that work with theme variables */
+@keyframes theme-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes theme-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes theme-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes theme-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px var(--shadow-color);
+    }
+    50% {
+        box-shadow: 0 0 30px var(--shadow-color), 0 0 40px var(--shadow-color);
+    }
+}
+
+@keyframes gameCardEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-10deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Particle animations that adapt to theme */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Enhanced particle effects for different themes */
+.theme-particles-neon-purple .particle {
+    background: linear-gradient(45deg, #8b5cf6, #ec4899);
+    box-shadow: 0 0 10px var(--accent-primary);
+}
+
+.theme-particles-cyber-blue .particle {
+    background: linear-gradient(45deg, #3b82f6, #06b6d4);
+    box-shadow: 0 0 10px var(--accent-primary);
+}
+
+.theme-particles-sunset-orange .particle {
+    background: linear-gradient(45deg, #f97316, #eab308);
+    box-shadow: 0 0 10px var(--accent-primary);
+}
+
+.theme-particles-party-mode .particle {
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00);
+    box-shadow: 0 0 15px var(--accent-primary);
+    animation-duration: 15s;
+}
+
+.theme-particles-ocean-breeze .particle {
+    background: linear-gradient(45deg, #06b6d4, #0891b2);
+    box-shadow: 0 0 10px var(--accent-primary);
+}

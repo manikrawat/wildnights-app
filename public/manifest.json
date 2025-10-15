@@ -1,0 +1,27 @@
+{
+  "name": "Wild Nights - Party Games",
+  "short_name": "Wild Nights",
+  "description": "The ultimate party game app with Truth or Dare, Never Have I Ever, and more!",
+  "start_url": "/age-gate.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#667eea",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment", "lifestyle"],
+  "lang": "en",
+  "dir": "ltr"
+}

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Verification - Wild Nights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: drift 20s linear infinite;
+        }
+        
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+        
+        .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(180deg); }
+        }
+        
+        .age-gate {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 60px 50px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo {
+            font-size: 6rem;
+            margin-bottom: 25px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.3));
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        h1 {
+            color: #1a1a2e;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe5b4 100%);
+            color: #856404;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-weight: 800;
+            font-size: 1.15rem;
+            border: 2px solid #ffc107;
+            box-shadow: 0 5px 20px rgba(255, 193, 7, 0.2);
+        }
+        
+        .description {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .content-warning {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .content-warning h3 {
+            color: #dc3545;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .content-warning ul {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .content-warning li {
+            margin: 8px 0;
+        }
+        
+        .question {
+            font-size: 1.5rem;
+            color: #333;
+            margin: 30px 0 20px;
+            font-weight: bold;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 22px;
+            font-size: 1.35rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 800;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        button span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .yes {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        
+        .yes:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(76, 175, 80, 0.5);
+        }
+        
+        .yes:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+        
+        .no {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: white;
+        }
+        
+        .no:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(244, 67, 54, 0.5);
+        }
+        
+        .no:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+        
+        .legal-links {
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        .legal-links a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .legal-links a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .age-gate {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 4rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            button {
+                padding: 18px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+    </div>
+    
+    <div class="age-gate">
+        <div class="logo">🔞</div>
+        <h1>Age Verification</h1>
+        
+        <div class="warning">
+            ⚠️ ADULTS ONLY - 17+ ⚠️
+        </div>
+        
+        <p class="description">
+            Welcome to Wild Nights! Before you continue, please confirm your age.
+        </p>
+        
+        <div class="content-warning">
+            <h3>⚠️ This app contains:</h3>
+            <ul>
+                <li>References to alcohol and drinking games</li>
+                <li>Sexual content and mature themes</li>
+                <li>Adult language and situations</li>
+                <li>Content not suitable for minors</li>
+            </ul>
+        </div>
+        
+        <p class="question">Are you 17 years or older?</p>
+        
+        <div class="buttons">
+            <button class="yes" onclick="confirmAge(true)">
+                <span>✅ Yes, I'm 17+</span>
+            </button>
+            <button class="no" onclick="confirmAge(false)">
+                <span>❌ No</span>
+            </button>
+        </div>
+        
+        <div class="legal-links">
+            <a href="privacy-policy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+        </div>
+    </div>
+    
+    <script>
+        // Check if already verified
+        if (localStorage.getItem('ageVerified') === 'true') {
+            // Already verified, redirect to games
+            window.location.href = 'games.html';
+        }
+        
+        function confirmAge(isOldEnough) {
+            if (isOldEnough) {
+                // Store verification
+                localStorage.setItem('ageVerified', 'true');
+                localStorage.setItem('ageVerifiedDate', new Date().toISOString());
+                
+                // Play success sound if available
+                playSound('success');
+                
+                // Show loading message
+                document.querySelector('.age-gate').innerHTML = `
+                    <div class="logo">🎉</div>
+                    <h1>Welcome!</h1>
+                    <p class="description" style="margin-top: 20px;">
+                        Loading Wild Nights...<br>
+                        <span style="font-size: 2rem; margin-top: 10px; display: inline-block;">🎮</span>
+                    </p>
+                `;
+                
+                // Redirect after short delay
+                setTimeout(() => {
+                    window.location.href = 'games.html';
+                }, 1500);
+            } else {
+                // Under age
+                playSound('error');
+                
+                document.querySelector('.age-gate').innerHTML = `
+                    <div class="logo">😔</div>
+                    <h1>Sorry!</h1>
+                    <p class="description" style="margin-top: 20px; font-size: 1.2rem;">
+                        You must be 17 years or older to access this app.
+                    </p>
+                    <p class="description" style="margin-top: 20px; color: #999;">
+                        This app contains mature content not suitable for minors.
+                    </p>
+                    <button onclick="location.reload()" style="margin-top: 30px; padding: 15px 40px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 25px; font-size: 1.1rem; cursor: pointer;">
+                        Go Back
+                    </button>
+                `;
+            }
+        }
+        
+        function playSound(type) {
+            // Simple beep sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                if (type === 'success') {
+                    oscillator.frequency.value = 800;
+                } else {
+                    oscillator.frequency.value = 300;
+                }
+                
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                // Audio not supported, silent fail
+            }
+        }
+        
+        // Prevent back button bypass
+        window.history.pushState(null, '', window.location.href);
+        window.onpopstate = function () {
+            window.history.pushState(null, '', window.location.href);
+        };
+    </script>
+</body>
+</html>

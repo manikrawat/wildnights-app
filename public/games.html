@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wild Nights - Party Games</title>
+    <link rel="stylesheet" href="games-styles.css">
+</head>
+<body>
+    <!-- Age Verification Check -->
+    <script>
+        if (localStorage.getItem('ageVerified') !== 'true') {
+            window.location.href = 'age-gate.html';
+        }
+    </script>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header fade-in-up">
+            <h1 class="title">🌙 Wild Nights</h1>
+            <p class="subtitle">Unforgettable moments. Endless fun.</p>
+        </div>
+
+        <!-- Game Selection -->
+        <div class="games-grid">
+            <!-- Truth or Dare -->
+            <div class="game-card" data-game="truth-or-dare">
+                <div class="game-icon">🎭</div>
+                <h2 class="game-title">Truth or Dare</h2>
+            </div>
+
+            <!-- Never Have I Ever -->
+            <div class="game-card" data-game="never-have-i-ever">
+                <div class="game-icon">🙋</div>
+                <h2 class="game-title">Never Have I Ever</h2>
+            </div>
+
+            <!-- Most Likely To -->
+            <div class="game-card" data-game="most-likely-to">
+                <div class="game-icon">👥</div>
+                <h2 class="game-title">Most Likely To</h2>
+            </div>
+
+            <!-- Finish the Sentence -->
+            <div class="game-card" data-game="finish-sentence">
+                <div class="game-icon">✍️</div>
+                <h2 class="game-title">Finish the Sentence</h2>
+            </div>
+
+            <!-- Would You Rather -->
+            <div class="game-card" data-game="would-you-rather">
+                <div class="game-icon">🤔</div>
+                <h2 class="game-title">Would You Rather</h2>
+            </div>
+
+            <!-- Are You Smarter -->
+            <div class="game-card" data-game="are-you-smarter">
+                <div class="game-icon">🎓</div>
+                <h2 class="game-title">Are You Smarter?</h2>
+            </div>
+
+            <!-- JOKER Rapid-Fire -->
+            <div class="game-card joker-card" data-game="joker" style="background: linear-gradient(135deg, #FF0080 0%, #FF8C00 100%); animation: joker-pulse 2s infinite;">
+                <div class="game-icon">🃏</div>
+                <h2 class="game-title">RAPID-FIRE</h2>
+            </div>
+        </div>
+    </div>
+
+    <script src="games.js"></script>
+</body>
+</html>

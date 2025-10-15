@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Never Have I Ever - Wild Nights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="theme-variables.css">
+    <link rel="stylesheet" href="game-enhancements.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Age Verification Check -->
+    <script>
+        if (localStorage.getItem('ageVerified') !== 'true') {
+            window.location.href = 'age-gate.html';
+        }
+    </script>
+    <!-- Floating Particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <button id="backToGamesBtn" class="back-to-games-btn">← Back to Games</button>
+            <div class="header">
+                <h1 class="title">Never Have I Ever</h1>
+                <p class="subtitle">Choose your adventure</p>
+            </div>
+            
+            <div class="categories">
+                <div class="category-card" data-category="normal">
+                    <div class="category-icon">😊</div>
+                    <h3>Normal</h3>
+                </div>
+                
+                <div class="category-card" data-category="couple">
+                    <div class="category-icon">💕</div>
+                    <h3>Couple</h3>
+                </div>
+                
+                <div class="category-card" data-category="party">
+                    <div class="category-icon">🎉</div>
+                    <h3>Party</h3>
+                </div>
+                
+                <div class="category-card" data-category="spicy">
+                    <div class="category-icon">🔥</div>
+                    <h3>Spicy</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <button id="backBtn" class="back-btn">← Back</button>
+                <h2 id="categoryTitle" class="category-title"></h2>
+                <button id="addQuestionBtn" class="add-btn">+ Add</button>
+            </div>
+
+            <div class="game-content">
+                <!-- Card Deck -->
+                <div class="card-deck-container">
+                    <!-- Card Deck Stack -->
+                    <div class="card-deck">
+                        <div class="deck-card deck-card-3"></div>
+                        <div class="deck-card deck-card-2"></div>
+                        <div class="deck-card deck-card-1" id="topCard">
+                            <div class="card-back">
+                                <div class="card-back-pattern">
+                                    <div class="pattern-circle"></div>
+                                    <div class="pattern-circle"></div>
+                                    <div class="pattern-circle"></div>
+                                    <div class="pattern-circle"></div>
+                                </div>
+                                <div class="card-back-text">?</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-buttons">
+                        <button id="drawStatementBtn" class="draw-card-btn truth-btn">
+                            <span class="draw-icon">🙋</span>
+                            <span>Draw Statement</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drawn Card (Flipped) -->
+                <div id="drawnCard" class="drawn-card hidden">
+                    <div class="card-flip-container">
+                        <div class="card-inner">
+                            <div class="card-front">
+                                <div class="card-header">
+                                    <div class="card-type-badge" id="cardTypeBadge">Never Have I Ever</div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-question-text" id="cardQuestionText"></div>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="card-icon" id="cardIcon">🙋</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Question Rating -->
+                    <div class="question-rating">
+                        <p class="rating-text">Rate this statement:</p>
+                        <div class="rating-buttons">
+                            <button id="upvoteBtn" class="rating-btn upvote-btn">
+                                <span>👍</span>
+                                <span>Good</span>
+                            </button>
+                            <button id="downvoteBtn" class="rating-btn downvote-btn">
+                                <span>👎</span>
+                                <span>Skip</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Draw Next Card Button -->
+                    <div class="next-card-choices">
+                        <button id="drawStatementBtn2" class="draw-card-btn truth-btn">
+                            <span class="draw-icon">🙋</span>
+                            <span>Draw Statement</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Question Modal -->
+        <div id="addQuestionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Custom Statement</h3>
+                    <button id="closeModal" class="close-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-note">📝 Your statement will be added anonymously</p>
+                    <div class="form-group">
+                        <label>Statement:</label>
+                        <textarea id="customQuestion" placeholder="Never have I ever..." rows="4"></textarea>
+                    </div>
+                    <button id="submitQuestion" class="submit-btn">Submit Statement</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="sounds.js"></script>
+    <script src="theme-manager.js"></script>
+    <script src="game-enhancements.js"></script>
+    <script src="nhie.js"></script>
+</body>
+</html>

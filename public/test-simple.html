@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Test - Truth or Dare</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: white;
+        }
+        .container {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        button {
+            background: #0f3460;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #e94560;
+        }
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #0f3460;
+            border-radius: 5px;
+            min-height: 100px;
+        }
+        .category-btn {
+            display: inline-block;
+            margin: 5px;
+        }
+        .question-card {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e94560;
+            margin: 20px 0;
+        }
+        .question-text {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .truth { background: #4a90e2; }
+        .dare { background: #e94560; }
+        .logs {
+            background: #000;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Simple Truth or Dare Test</h1>
+        
+        <div>
+            <h3>Step 1: Select Category</h3>
+            <button class="category-btn" onclick="selectCategory('normal')">💭 Normal</button>
+            <button class="category-btn" onclick="selectCategory('couple')">💑 Couple</button>
+            <button class="category-btn" onclick="selectCategory('party')">🎉 Party</button>
+            <button class="category-btn" onclick="selectCategory('spicy')">🔥 Spicy</button>
+        </div>
+
+        <div id="categoryDisplay" style="margin: 20px 0; font-size: 18px;"></div>
+
+        <div id="drawButtons" style="display: none;">
+            <h3>Step 2: Draw Card</h3>
+            <button onclick="drawCard('truths')">💭 Draw Truth</button>
+            <button onclick="drawCard('dares')">⚡ Draw Dare</button>
+        </div>
+
+        <div id="result"></div>
+
+        <div class="logs" id="logs">
+            <strong>Console Logs:</strong><br>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3001/api';
+        let currentCategory = '';
+
+        function log(message, type = 'info') {
+            const logs = document.getElementById('logs');
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#ff4444' : type === 'success' ? '#44ff44' : '#ffffff';
+            logs.innerHTML += `<div style="color: ${color}">[${time}] ${message}</div>`;
+            logs.scrollTop = logs.scrollHeight;
+            console.log(message);
+        }
+
+        function selectCategory(category) {
+            currentCategory = category;
+            log(`✅ Selected category: ${category}`, 'success');
+            document.getElementById('categoryDisplay').innerHTML = 
+                `<strong>Selected:</strong> ${category.charAt(0).toUpperCase() + category.slice(1)}`;
+            document.getElementById('drawButtons').style.display = 'block';
+            document.getElementById('result').innerHTML = '';
+        }
+
+        async function drawCard(type) {
+            log(`🎯 Drawing ${type} from ${currentCategory}...`);
+            
+            if (!currentCategory) {
+                log('❌ No category selected!', 'error');
+                alert('Please select a category first!');
+                return;
+            }
+
+            try {
+                const url = `${API_URL}/question/${currentCategory}/${type}`;
+                log(`📡 Fetching: ${url}`);
+                
+                const response = await fetch(url);
+                log(`📦 Response status: ${response.status}`);
+                
+                const data = await response.json();
+                log(`✅ Received data: ${JSON.stringify(data).substring(0, 100)}...`, 'success');
+                
+                if (response.ok) {
+                    displayCard(data);
+                } else {
+                    log(`❌ Error: ${data.error}`, 'error');
+                    document.getElementById('result').innerHTML = 
+                        `<div style="color: #ff4444;">Error: ${data.error}</div>`;
+                }
+            } catch (error) {
+                log(`❌ Fetch error: ${error.message}`, 'error');
+                document.getElementById('result').innerHTML = 
+                    `<div style="color: #ff4444;">Error: ${error.message}</div>`;
+            }
+        }
+
+        function displayCard(data) {
+            log(`🎴 Displaying card...`);
+            const isTruth = data.type === 'truths';
+            const typeText = isTruth ? 'Truth' : 'Dare';
+            const icon = isTruth ? '💭' : '⚡';
+            
+            document.getElementById('result').innerHTML = `
+                <div class="question-card">
+                    <div>
+                        <span class="badge ${isTruth ? 'truth' : 'dare'}">${icon} ${typeText}</span>
+                    </div>
+                    <div class="question-text">${data.text || data.question}</div>
+                    <div style="margin-top: 15px; font-size: 12px; opacity: 0.7;">
+                        ID: ${data.id}
+                    </div>
+                </div>
+            `;
+            log(`✅ Card displayed successfully!`, 'success');
+        }
+
+        log('🚀 Test page loaded');
+        log(`📍 API URL: ${API_URL}`);
+    </script>
+</body>
+</html>

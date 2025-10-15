@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Truth or Dare</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🎮 Admin Panel</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="/" class="nav-link">
+                    <span class="nav-icon">🎯</span>
+                    <span>Back to Game</span>
+                </a>
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#questions" class="nav-link" data-section="questions">
+                    <span class="nav-icon">📝</span>
+                    <span>Manage Questions</span>
+                </a>
+                <a href="#add" class="nav-link" data-section="add">
+                    <span class="nav-icon">➕</span>
+                    <span>Add Question</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Overview of all questions in your database</p>
+                </div>
+
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Manage Questions Section -->
+            <section id="questions" class="content-section">
+                <div class="section-header">
+                    <h1>Manage Questions</h1>
+                    <p>View, edit, and delete questions</p>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Category:</label>
+                        <select id="filterCategory">
+                            <option value="normal">Normal</option>
+                            <option value="couple">Couple</option>
+                            <option value="party">Party</option>
+                            <option value="spicy">Spicy</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Type:</label>
+                        <select id="filterType">
+                            <option value="truths">Truths</option>
+                            <option value="dares">Dares</option>
+                        </select>
+                    </div>
+                    <button id="loadQuestions" class="btn btn-primary">Load Questions</button>
+                </div>
+
+                <div class="questions-container" id="questionsContainer">
+                    <p class="empty-state">Select a category and type, then click "Load Questions"</p>
+                </div>
+            </section>
+
+            <!-- Add Question Section -->
+            <section id="add" class="content-section">
+                <div class="section-header">
+                    <h1>Add New Question</h1>
+                    <p>Create a new truth or dare question</p>
+                </div>
+
+                <div class="add-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category:</label>
+                            <select id="addCategory">
+                                <option value="normal">Normal</option>
+                                <option value="couple">Couple</option>
+                                <option value="party">Party</option>
+                                <option value="spicy">Spicy</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Type:</label>
+                            <select id="addType">
+                                <option value="truths">Truth</option>
+                                <option value="dares">Dare</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Question:</label>
+                        <textarea id="addQuestionText" placeholder="Enter your question here..." rows="4"></textarea>
+                    </div>
+                    <button id="addQuestionBtn" class="btn btn-success">Add Question</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Question</h3>
+                <button id="closeEditModal" class="close-btn">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Question:</label>
+                    <textarea id="editQuestionText" rows="4"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button id="saveEdit" class="btn btn-primary">Save Changes</button>
+                    <button id="cancelEdit" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

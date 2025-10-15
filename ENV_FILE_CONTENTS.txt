@@ -1,0 +1,17 @@
+# Copy EVERYTHING below this line into your .env file
+# ============================================================
+
+MONGODB_URI=mongodb+srv://manikpsr_db_user:wbw85BnQslkyt2Mu@cluster0.6oiqk71.mongodb.net/wildnights?retryWrites=true&w=majority&appName=Cluster0
+PORT=3001
+NODE_ENV=production
+ADMIN_PASSWORD=admin123changeme
+JWT_SECRET=wildnights-super-secret-jwt-key-12345-change-in-production
+SESSION_SECRET=wildnights-session-secret-67890-change-this-too
+RATE_LIMIT_SUBMISSIONS=5
+AI_MODERATION_ENABLED=false
+AI_MODERATION_THRESHOLD=0.7
+OPENAI_API_KEY=
+FRONTEND_URL=http://localhost:3000
+
+# ============================================================
+# That's it! Save the .env file and test with: node server.js
